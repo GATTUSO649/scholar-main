@@ -76,7 +76,7 @@ Run `npm run db:check` to execute `SELECT 1` against the configured database. Th
 
 `vite.config.ts` selects Nitro's `vercel` preset, and `vercel.json` pins Vercel's framework preset to Nitro. The build emits `.vercel/output` with an SSR function and static assets; do not set a static output directory such as `dist` or `.output`.
 
-In Vercel Project Settings, use the repository root as the Root Directory, Nitro as the Framework Preset, Node.js 24.x, and the default Nitro build command (`npm run build`). Leave the Output Directory override disabled. Keep the existing environment variable names from `.env.example` in Vercel's server environment settings; database, Supabase service-role, SMTP, admin-signup, and payment credentials must remain server-side. Do not add a `VITE_` prefix to secrets.
+In Vercel Project Settings, use the repository root as the Root Directory, Nitro as the Framework Preset, Node.js 24.x, and the default Nitro build command (`npm run build`). `vercel.json` sets the install command to `npm ci` so deployments install the committed lockfile. Leave the Output Directory override disabled. Keep the existing environment variable names from `.env.example` in Vercel's server environment settings; database, Supabase service-role, SMTP, admin-signup, and payment credentials must remain server-side. Do not add a `VITE_` prefix to secrets.
 
 ### Render
 
