@@ -72,6 +72,12 @@ Never expose or commit the Consumer Secret or Passkey. Do not configure real pay
 
 Run `npm run db:check` to execute `SELECT 1` against the configured database. The command prints the selected database and a sanitized error code only; it never prints credentials.
 
+### Vercel
+
+`vite.config.ts` selects Nitro's `vercel` preset, and `vercel.json` pins Vercel's framework preset to Nitro. The build emits `.vercel/output` with an SSR function and static assets; do not set a static output directory such as `dist` or `.output`.
+
+In Vercel Project Settings, use the repository root as the Root Directory, Nitro as the Framework Preset, Node.js 24.x, and the default Nitro build command (`npm run build`). Leave the Output Directory override disabled. Keep the existing environment variable names from `.env.example` in Vercel's server environment settings; database, Supabase service-role, SMTP, admin-signup, and payment credentials must remain server-side. Do not add a `VITE_` prefix to secrets.
+
 ### Render
 
 `render.yaml` defines the Node runtime, npm build, Nitro start command, and health check; no Render disk is required. Database migrations are a manual, reviewed deployment step. Deploy it as a Render Blueprint, or copy its settings into an existing dashboard-created service; pushing this file alone does not change that service's settings. Render hosts the app; Supabase hosts PostgreSQL and private file objects. Set `DATABASE_URL`, optional `DATABASE_MIGRATION_URL`, `APP_URL`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` in the service environment. The configured bucket defaults to `private-uploads` and must be private. Configure SMTP credentials for password reset emails. Uploaded files are streamed only through authenticated server routes.
